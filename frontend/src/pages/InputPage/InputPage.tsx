@@ -1,3 +1,4 @@
+import { useState} from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import Feed from '../../components/Feed/Feed';
@@ -16,6 +17,7 @@ function InputPage() {
         "pagination": {title:"Pagination", placeHolderText: '.pagination'}
     }
     const navigate = useNavigate()
+    const [activeFeed, setActiveFeed] = useState<number>(1)
     localStorage.setItem("active", "false")
 
     function importScrapeProfile(file: File) {
@@ -71,21 +73,58 @@ function InputPage() {
 
     return (
         <div className='input-page'>  
-            
             <div className="inputs-container">
-                <Feed
-                    keyName={"districts"}
-                    placeHolderText={`Input an institution's name`}
-                ></Feed>
-                <Feed
-                    keyName={"keywords"}
-                    placeHolderText={`Input a keyword`}
-                ></Feed>
-                <Feed
-                    keyName={"blackwords"}
-                    placeHolderText={`Input a blacklist keyword`}
-                ></Feed>
-            </div> 
+                <div className="buttons-container">
+                    <button 
+                        className='result-button' 
+                        onClick={() => setActiveFeed(1)}
+                    >Institutions</button>
+                    <button 
+                        className='result-button' 
+                        onClick={() => setActiveFeed(2)}
+                    >Keywords</button>
+                    <button 
+                        className='result-button' 
+                        onClick={() => setActiveFeed(3)}
+                    >Blacklist</button>
+                </div>
+
+                {activeFeed == 1 && 
+                (
+                    <Feed
+                        keyName={"districts"}
+                        placeHolderText={`Input an institution's name`}
+                    ></Feed>
+                )}
+                {activeFeed == 2 && 
+                (
+                    <Feed
+                        keyName={"keywords"}
+                        placeHolderText={`Input a keyword`}
+                    ></Feed>
+                )}
+                {activeFeed == 3 && 
+                (
+                    <Feed
+                        keyName={"blackwords"}
+                        placeHolderText={`Input a blacklist keyword`}
+                    ></Feed>
+                )}
+
+                <div className='web-inputs-container'>
+                    <div className='scroll'>
+                        {
+                            Object.entries(webElementData).map(([key, value]) => (
+                                <WebElementInput
+                                    keyName={key}
+                                    title={value.title}
+                                    placeHolderText={value.placeHolderText}
+                                ></WebElementInput>
+                            ))
+                        }
+                    </div>
+                </div>
+            </div>
 
             <button className='result-button' onClick={() => navigate("/results")}>Scrape Jobs Posts</button>     
             <div className="jsonfile-container">
@@ -102,19 +141,7 @@ function InputPage() {
                 ></input>
             </div>
 
-            <div className='web-inputs-container'>
-                <div className='scroll'>
-                    {
-                        Object.entries(webElementData).map(([key, value]) => (
-                            <WebElementInput
-                                keyName={key}
-                                title={value.title}
-                                placeHolderText={value.placeHolderText}
-                            ></WebElementInput>
-                        ))
-                    }
-                </div>
-            </div>
+            
         </div>
     )
 }

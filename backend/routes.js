@@ -56,7 +56,7 @@ async function scrapeDistrict(district, keywords, blackwords, webElementList) {
             }, webElementList)
 
             if(!validPage) {
-                console.log(`'Cannot find element with "Job Container Name" for ${district}'s page ${pageCount}`)
+                console.log(`'Cannot find element with "${webElementList.jobContainerName}" for ${district}'s page ${pageCount}`)
                 softErrorData.error = true
                 softErrorData.reason = `"${jobContainerName}" not found`
                 return {matchingJobs, softErrorData}
@@ -179,7 +179,7 @@ router.post('/scrape_jobs', async (req, res) => {
         }
     } catch (error) {
         console.error(`Scraping ${district} failed:\n`+error);
-        res.status(500).json({ error: 'Scraping failed' })
+        res.status(500).json({ error: `Scraping failed: ${error}` })
     } finally {
         isScraping = false
     }
