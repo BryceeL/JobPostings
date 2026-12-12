@@ -6,19 +6,25 @@ import "./Feed.css"
 type feedTypes = {
     keyName: string,
     placeHolderText: string
+    ignoreBlacklist: boolean
+}
+
+type listTypes = {
+    textEntry: string, 
+    boolean: boolean
 }
 
 function Feed(props: feedTypes) {
-    const { keyName, placeHolderText } = props
+    const { keyName, placeHolderText, ignoreBlacklist } = props
 
-    const [list, setList] = useState<string[]>([])
+    const [list, setList] = useState<listTypes[]>([])
     const [input, setInput] = useState<string>("")
 
-    const value = JSON.parse(localStorage.getItem(keyName) || '[]')
+    const parsedData = JSON.parse(localStorage.getItem(keyName) || '[]')
 
     useEffect(() => {
-        if (value != 0) {
-            setList(value)
+        if (parsedData != 0) {
+            setList(parsedData)
         }
 
     }, []);
@@ -27,12 +33,20 @@ function Feed(props: feedTypes) {
     function addToList() {     
         if(input.trim() == "") {
             alert("Input field cannot be empty.")
-        } else if(list.includes(input)) {
-            alert("This is a duplicate entry.")
         } else {
-            setList([input, ...list])
+            for (const entry of list) {
+                if (entry.textEntry.includes(input)) {
+                    alert("This is a duplicate entry.")
+                    return
+                }
+            }
+            if (ignoreBlacklist) {
+
+            }
+
+            setList([[input, true], ...list])
             localStorage.setItem(keyName, JSON.stringify([input, ...list]))
-            setInput("")
+            setInput("") 
         }
     }
 
@@ -84,6 +98,7 @@ function Feed(props: feedTypes) {
                     {list.map((item: any) => (
                         <FeedItem
                             item={item}
+                            ignoreBlacklist={ignoreBlacklist}
                             deleteFunction={deleteFromList}
                             incrementIndexFunction={incrementItemIndex}
                         ></FeedItem>

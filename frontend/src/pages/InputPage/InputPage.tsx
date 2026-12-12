@@ -76,14 +76,17 @@ function InputPage() {
                 <Feed
                     keyName={"districts"}
                     placeHolderText={`Input an institution's name`}
+                    ignoreBlacklist={false}
                 ></Feed>
                 <Feed
                     keyName={"keywords"}
                     placeHolderText={`Input a keyword`}
+                    ignoreBlacklist={true}
                 ></Feed>
                 <Feed
                     keyName={"blackwords"}
                     placeHolderText={`Input a blacklist keyword`}
+                    ignoreBlacklist={false}
                 ></Feed>
             </div> 
 

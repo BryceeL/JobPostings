@@ -4,14 +4,21 @@ type propTypes = {
     item: string
     deleteFunction: Function
     incrementIndexFunction: Function
+    ignoreBlacklist: boolean
 }
 
 function FeedItem(props : propTypes) {
-    const {item, deleteFunction, incrementIndexFunction} = props
+    const {item, ignoreBlacklist, deleteFunction, incrementIndexFunction,} = props
 
     return (
         <div className="item-container">
             <p>{item}</p>
+
+            { ignoreBlacklist == true && (
+                <button
+                    onClick={() => incrementIndexFunction(item,"up")}>◼️⭐</button>
+            )}
+            
             <button
                 onClick={() => incrementIndexFunction(item,"up")}>↑</button>
             <button
