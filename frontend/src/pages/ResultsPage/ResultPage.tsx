@@ -128,10 +128,10 @@ function ResultPage() {
                     if (error.response) {
                         errorMessage = error.response.data.error
                     } else {
-                        errorMessage = "Scraping Error"
+                        errorMessage = "Unspecified Scraping Error"
                     }
                     console.error(`Failed to scrape '${district}'`, errorMessage)
-                    setFailedScrapes(failedScrapes => [...failedScrapes, `${district} (${errorMessage})`])
+                    setFailedScrapes(failedScrapes => [...failedScrapes, `${district}*${errorMessage}`])
                     
                 } finally {
                     setScrapeTarget("")
@@ -189,7 +189,11 @@ function ResultPage() {
             <div className='notifs failed'>
                 {failedScrapes.length > 0 && (
                     (failedScrapes.map((failedDistrict: string) => (
-                        <div>Failed: {failedDistrict}</div>
+                        <div>
+                            {"Failed: "} 
+                            <a href={`${webElementList.webDomain}/${failedDistrict.split("*")[0]}`}>{`${failedDistrict.split("*")[0]}`}</a>
+                            {` (${failedDistrict.split("*")[1]})`} 
+                        </div>
                     )))
                 )}
             </div>
