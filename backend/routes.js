@@ -136,18 +136,24 @@ async function scrapeDistrict(district, keywords, blackwords, webElementList) {
             
             //determine if last page if there is no navigation button or the 'next page' button is disabled
             //Navigate to next page if not the last one
-            const tailClassList = pageClasses[pageClasses.length-1].classList
-            if(pageClasses.length > 0 && tailClassList[Object.keys(tailClassList).length-1] != 'disabled') {
-                pageCount++
-                await Promise.all([
-                        page.waitForNavigation(),
-                        //find and click anchor element with "data-page" property
-                        // page.click(`xpath=//a[@data-page="${pageCount}"]`)
-                        page.click(`${webElementList.pagination} > ul > li:last-child > a`)
-                ])
-            } else {
+            
+            if(pageClasses.length <= 0) {
                 isLastPage = true
+            } else {
+                const tailClassList = pageClasses[pageClasses.length-1].classList
+                if(tailClassList[Object.keys(tailClassList).length-1] != 'disabled') {
+                    pageCount++
+                    await Promise.all([
+                            page.waitForNavigation(),
+                            //find and click anchor element with "data-page" property
+                            // page.click(`xpath=//a[@data-page="${pageCount}"]`)
+                            page.click(`${webElementList.pagination} > ul > li:last-child > a`)
+                    ])
+                } else {
+                    isLastPage = true
+                }
             }
+            
         } while (isLastPage == false)
 
         console.log(`Successfully scraped page ${pageCount} of '${district}'`)
