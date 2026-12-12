@@ -128,15 +128,16 @@ async function scrapeDistrict(district, keywords, blackwords, webElementList) {
                     return {}
                 } else {
                     return Array.from(pageButtons).map((pageButton) => {
-                                        const classList = pageButton.classList
-                                        return {classList}
+                        const classes = pageButton.classList
+                        return {classList: classes}
                     })
                 }
             }, webElementList)
-
-            //determine if last page if there is no navigation button or the '>' button is disabled
+            
+            //determine if last page if there is no navigation button or the 'next page' button is disabled
             //Navigate to next page if not the last one
-            if(pageClasses.length > 0 && pageClasses[pageClasses.length-1].classList[0] != 'disabled') {
+            const tailClassList = pageClasses[pageClasses.length-1].classList
+            if(pageClasses.length > 0 && tailClassList[Object.keys(tailClassList).length-1] != 'disabled') {
                 pageCount++
                 await Promise.all([
                         page.waitForNavigation(),
@@ -179,7 +180,7 @@ router.post('/scrape_jobs', async (req, res) => {
         }
     } catch (error) {
         console.error(`Scraping ${district} failed:\n`+error);
-        res.status(500).json({ error: `Scraping failed: ${error}` })
+        res.status(500).json({ error: `${error}` })
     } finally {
         isScraping = false
     }
