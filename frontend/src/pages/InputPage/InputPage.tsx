@@ -72,23 +72,26 @@ function InputPage() {
     }
 
     return (
-        <div className='input-page'>  
+        <div className='input-page'> 
+            <div className="buttons-container">
+                <button 
+                    className='result-button' 
+                    onClick={() => setActiveFeed(1)}
+                >Institutions</button>
+                <button 
+                    className='result-button' 
+                    onClick={() => setActiveFeed(2)}
+                >Keywords</button>
+                <button 
+                    className='result-button' 
+                    onClick={() => setActiveFeed(3)}
+                >Blacklist</button>
+                <button 
+                    className='result-button' 
+                    onClick={() => setActiveFeed(4)}
+                >Web Elements</button>
+            </div> 
             <div className="inputs-container">
-                <div className="buttons-container">
-                    <button 
-                        className='result-button' 
-                        onClick={() => setActiveFeed(1)}
-                    >Institutions</button>
-                    <button 
-                        className='result-button' 
-                        onClick={() => setActiveFeed(2)}
-                    >Keywords</button>
-                    <button 
-                        className='result-button' 
-                        onClick={() => setActiveFeed(3)}
-                    >Blacklist</button>
-                </div>
-
                 {activeFeed == 1 && 
                 (
                     <Feed
@@ -110,20 +113,24 @@ function InputPage() {
                         placeHolderText={`Input a blacklist keyword`}
                     ></Feed>
                 )}
-
-                <div className='web-inputs-container'>
-                    <div className='scroll'>
-                        {
-                            Object.entries(webElementData).map(([key, value]) => (
-                                <WebElementInput
-                                    keyName={key}
-                                    title={value.title}
-                                    placeHolderText={value.placeHolderText}
-                                ></WebElementInput>
-                            ))
-                        }
+                {activeFeed == 4 && 
+                (
+                    <div className='web-inputs-container'>
+                        <div className='scroll'>
+                            {
+                                Object.entries(webElementData).map(([key, value]) => (
+                                    <WebElementInput
+                                        keyName={key}
+                                        title={value.title}
+                                        placeHolderText={value.placeHolderText}
+                                    ></WebElementInput>
+                                ))
+                            }
+                        </div>
                     </div>
-                </div>
+                )}
+
+                
             </div>
 
             <button className='result-button' onClick={() => navigate("/results")}>Scrape Jobs Posts</button>     
